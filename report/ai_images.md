@@ -1,7 +1,22 @@
 # Ảnh sinh bằng AI
 
-- Model / công cụ:
+- Model / công cụ: Stable Diffusion v1.5 (`stable-diffusion-v1-5/stable-diffusion-v1-5`) chạy trên Colab T4, ảnh 768×432, 5 ảnh mỗi nhóm.
 - Prompt (ghi các prompt đã dùng):
-- Số ảnh sinh ra:            Số ảnh giữ lại:
+  - G1: `dashcam photo, Vietnamese residential street, child stepping out from behind a parked bus`
+  - G2: `dashcam photo, Hanoi street at night, heavy rain, pedestrian crossing, wet road reflections`
+  - G3: `dashcam photo, narrow Vietnamese alley, parked cars, people walking, daytime`
+  - G4: `dashcam photo, Vietnamese road in dense fog, bus and cars ahead, person on roadside`
+  - G5: `dashcam photo, crowded Vietnamese city street at rush hour, buses, cars, pedestrians`
+- Số ảnh sinh ra: 25            Số ảnh giữ lại: 25
+  - Không loại ảnh nào, kể cả ảnh không có vật thể (g2_01, g2_02, g4_01, g4_02, g4_04), để giữ đủ 5 ảnh/nhóm và làm mẫu âm.
+  - Nhãn: 156 box (90 `person`, 63 `car`, 3 `bus`), lưu ở `ai_images/boxes.xml`.
 - Lỗi thường gặp ở ảnh AI:
+  - Không theo prompt: G4 không có xe buýt nào, 3/5 ảnh chỉ có đường trống. G2 có 2 ảnh chỉ toàn đốm sáng, không thấy người băng qua đường. G1 "xe buýt" phần lớn là xe van hoặc xe 16 chỗ.
+  - Gần như không sinh được xe buýt thật: cả lô chỉ có 3 box `bus`, đều là xe khách nhỏ.
+  - Người và xe bị biến dạng: người dính vào nhau (g3_04), tay chân lạ, biển số và chữ trên biển hiệu bị nhòe.
+  - Cảnh đông (G5) bị "chảy" thành một khối xe máy, không tách được từng người. g5_01 và g5_03 nhìn từ trên cao, không phải góc dashcam.
+  - G2 bị nhòe chuyển động nặng, khó xác định có người hay không.
 - So với ảnh CARLA, ảnh AI hơn gì và kém gì:
+  - Hơn: bối cảnh đúng Việt Nam (xe máy, ngõ hẹp, dây điện, quán vỉa hè). Ánh sáng, sương mù, mưa đêm nhìn thật hơn. Cảnh đa dạng, không bị lặp như bản đồ Town03.
+  - Kém: không có nhãn sẵn, phải gán tay và box ở ảnh mờ khó chính xác. Không điều khiển được vị trí, khoảng cách, số lượng vật thể, nên ca hiếm (trẻ em sau xe buýt, xe buýt trong sương) hầu như không ra đúng. Vật thể hay bị biến dạng, không dùng được làm chuỗi frame liên tục như CARLA.
+  - Kết luận: ảnh AI hợp để bổ sung độ đa dạng bối cảnh, nhưng ca hiếm cần kịch bản chính xác thì CARLA vẫn đáng tin hơn.
